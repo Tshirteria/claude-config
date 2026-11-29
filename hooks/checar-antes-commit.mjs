@@ -113,7 +113,8 @@ try {
   } catch { /* sem a lista, nenhum projeto libera */ }
 
   for (const [nome, comando, cwd = raiz, extra = {}] of passos) {
-    const r = sh(comando, cwd, 540_000, extra);
+    // 25 min por passo (o dono, 29/11/2026): o npm test inteiro do Hub leva ~13,5 min e não pode cortar no meio.
+    const r = sh(comando, cwd, 1_500_000, extra);
     if (r.error?.code === "ETIMEDOUT" || r.signal) {
       if (liberaTempoDosTestes && (nome.startsWith("testes") || nome === "typecheck")) {
         process.stderr.write(`[checar-antes-commit] AVISO: ${nome} passou do tempo limite; liberado neste projeto (o CI obrigatório julga). Rode à mão o ${nome} do que mudou.\n`);
