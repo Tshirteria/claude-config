@@ -144,3 +144,4 @@ sem motivo. Lição de um projeto só vai para aquele projeto.
 - Bash: nunca edite um .sh enquanto um processo o executa (o bash lê o arquivo aos poucos e quebra no meio, 03/12); rode roteiros longos de uma CÓPIA congelada (cp x.sh run-x.sh).
 - **sed com caminho Windows na substituição (03/12/2026):** no GNU sed, `\U`, `\L`, `\t` na parte de substituição viram comandos (maiúsculas, tab) e corrompem o texto. Para trocar texto com barra invertida, use a ferramenta Edit.
 - Claude Code (Windows/Git Bash): TaskStop numa tarefa de fundo mata só a casca; o roteiro filho (bash x.sh) segue vivo e age sozinho (03/12: pôs um PR pronto 13 min depois). Depois do TaskStop, confira com `ps -ef | grep <roteiro>` e mate os PIDs que sobraram.
+- Ler nomes de variáveis de um .env: só `grep -oE "^[A-Z_]+="`. Nunca um `sed` que tente "mascarar" o valor: com aspas no valor o padrão não casa e a linha sai inteira, com a senha (03/12/2026, senha de banco de produção impressa).
